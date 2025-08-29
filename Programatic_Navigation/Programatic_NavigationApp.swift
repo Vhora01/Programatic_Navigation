@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct Programatic_NavigationApp: App {
+    @StateObject private var navManager = NavigationManager()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack(path:$navManager.route){
+                ContentView()
+                    .navigationDestination(for: Route.self) { $0 }
+            }
+            .environmentObject(navManager)
         }
     }
 }

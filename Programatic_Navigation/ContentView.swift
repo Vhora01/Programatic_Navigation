@@ -9,16 +9,23 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+            List {
+                ForEach(AnimalType.allCases,id: \.self){ type in
+                    NavigationLink(value: Route.animalType(type)) {
+                        Text(type.rawValue.capitalized)
+                            .font(.system(size: 20))
+                    }
+                }
+            }
+            .navigationTitle("Animals")
     }
 }
 
 #Preview {
-    ContentView()
+    NavigationStack{
+        ContentView()
+            .navigationDestination(for: Route.self) { $0 }
+    }
+    .environmentObject(NavigationManager())
+    
 }
